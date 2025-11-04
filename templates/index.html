@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Prakrit Banana Order Form</title>
+  <style>
+    body {
+      background: url('/static/backgroundlogo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+    .container {
+      width: 520px;
+      margin: 40px auto;
+      background: #fffceb;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+      border: 3px solid #efefc0;
+      text-align: center;
+    }
+    h2 { color: #4a6821; margin-bottom: 12px; }
+    .row { display:flex; gap:10px; margin-bottom:10px; }
+    .row .col { flex:1; }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+    textarea { resize:vertical; min-height:60px; }
+    label { font-weight:600; font-size:0.95em; color:#4a6821; display:block; text-align:left; margin-top:6px; }
+    button {
+      background: #a3d35c;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+    button:hover { background: #6a9620; }
+    .marquee-box { margin-top: 18px; overflow: hidden; white-space: nowrap; height: 46px; color: #4a6821; font-weight:bold; font-size:1.05em; }
+    .marquee-text { display:inline-block; padding-left:100%; animation: moveText 18s linear infinite; }
+    @keyframes moveText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    .small-note { font-size:0.9em; color:#555; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="/static/main_logo.jpg" alt="Prakrit Logo" width="120">
+    <h2>Order Naturally Ripened Bananas</h2>
+
+    <form method="POST" action="/order" id="orderForm">
+      <div class="row">
+        <div class="col">
+          <label>First Name</label>
+          <input type="text" name="first_name" required>
+        </div>
+        <div class="col">
+          <label>Last Name</label>
+          <input type="text" name="last_name" required>
+        </div>
+      </div>
+
+      <div>
+        <label>Mobile Number</label>
+        <input type="text" name="mobile" required>
+      </div>
+
+      <div>
+        <label>Street / Locality</label>
+        <input type="text" name="street" placeholder="House no, street, locality" required>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>City</label>
+          <input type="text" name="city" required>
+        </div>
+        <div class="col">
+          <label>State</label>
+          <input type="text" name="state" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Pincode</label>
+          <input type="text" name="pincode" required>
+        </div>
+        <div class="col">
+          <label>Quantity (Dozen)</label>
+          <input type="number" name="quantity" min="1" value="1" required>
+        </div>
+      </div>
+
+      <button type="submit">Place Order</button>
+      <div class="small-note">🍌 We will call you on this number to confirm delivery.</div>
+    </form>
+
+    <div class="marquee-box">
+      <div class="marquee-text">“Don’t settle for ordinary — bite into pure, naturally ripened bananas. Healthiest, tastiest, and running out soon!”</div>
+    </div>
+    <div class="marquee-box">
+      <div class="marquee-text">अब शरीर को दे शुद्धता का स्वाद — बिना किसी केमिकल के, प्राकृतिक रूप से पके केले! लिमिटेड स्टॉक, जल्दी खरीदें वरना बाद में पछताएँगे!</div>
+    </div>
+  </div>
+
+  <script>
+    // optional client-side small validation or UX (keeps server flow simple)
+    document.getElementById('orderForm').addEventListener('submit', function(e){
+      // allow server to handle validation — keep simple
+    });
+  </script>
+</body>
+</html>
+

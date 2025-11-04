@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard - Prakrit Orders</title>
+  <style>
+    body {
+      background: url('/static/backgroundlogo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #fffceb;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+      border: 3px solid #efefc0;
+    }
+    h2 { text-align:center; color:#4a6821; margin-bottom:14px; }
+    table { width:100%; border-collapse:collapse; background:white; box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+    th, td { padding:10px; border:1px solid #ddd; text-align:left; vertical-align:middle; }
+    th { background:#a3d35c; color:white; text-transform:uppercase; font-size:0.9em; }
+    tr:nth-child(even) { background:#f9f9f9; }
+    .del-btn { background:#fb4d4d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-weight:bold; }
+    .small { font-size:0.9em; color:#555; }
+    .top-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row">
+      <h2>All Orders (Auto Updates)</h2>
+      <div class="small">Auto-refresh every 3s</div>
+    </div>
+
+    <table id="orders-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Quantity</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    async function fetchOrders() {
+      try {
+        const res = await fetch('/orders');
+        if (!res.ok) {
+          console.error('orders fetch failed', res.status);
+          return;
+        }
+        const orders = await res.json();
+        const tbody = document.querySelector('#orders-table tbody');
+        let html = '';
+        for (const ord of orders) {
+          const name = (ord.first_name || '') + ' ' + (ord.last_name || '');
+          const address = ord.full_address || `${ord.street || ''}, ${ord.city || ''}, ${ord.state || ''} ${ord.pincode || ''}`;
+          html += `<tr>
+            <td>${ord.id}</td>
+            <td>${name}</td>
+            <td>${ord.mobile}</td>
+            <td>${address}</td>
+            <td style="text-align:center">${ord.quantity}</td>
+            <td><button class="del-btn" onclick="deleteOrder(${ord.id})">Delete</button></td>
+          </tr>`;
+        }
+        tbody.innerHTML = html;
+      } catch (e) {
+        console.error('fetchOrders error', e);
+      }
+    }
+
+    async function deleteOrder(id) {
+      if (!confirm('Delete this order?')) return;
+      await fetch(`/delete/${id}`, { method: 'POST' });
+      fetchOrders();
+    }
+
+    fetchOrders();
+    setInterval(fetchOrders, 3000);
+  </script>
+</body>
+</html>
+
